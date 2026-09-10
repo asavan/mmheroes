@@ -1,6 +1,6 @@
 body {
     background: black;
-    font: 12pt 'lucida console', 'menlo', monospace;
+    font: 12pt 'lucida console', menlo, monospace;
     line-height: 11px;
 }
 
@@ -12,7 +12,7 @@ div#bug {
     right: 0;
     background: #c0c0c0;
     padding: 10px;
-    font: 8pt 'tahoma', sans-serif;
+    font: 8pt tahoma, sans-serif;
 }
 
 #screen {

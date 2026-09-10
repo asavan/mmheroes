@@ -13,4 +13,4 @@ Obtained by handmade decompilation, process is described at https://sharpc.livej
 
 Available at https://sharpden.github.io/mmheroes/
 
-![Screenshot](https://github.com/sharpden/mmheroes/blob/master/screenshot.png?raw=true)
+![Screenshot](/screenshots/screenshot.png)

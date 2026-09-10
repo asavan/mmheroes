@@ -24,24 +24,24 @@ function send_replay() {
 
 
 /* 0xC8, size 0x44; offsets: [6]
-0		0x0C8	subject_professor_names
-0x11	0x0D9	subject_titles
+0       0x0C8   subject_professor_names
+0x11    0x0D9   subject_titles
 0x32    0x0FA
 0x34    0x0FC
-0x36    0x0FE	subject_tasks
+0x36    0x0FE   subject_tasks
 0x38    0x100
-0x3A	0x102	subject_exam_days
-0x3C    0x104	subject_exam_min_time
-0x3E    0x106	subject_exam_max_time
-0x40	0x108	subject_exam_places
-0x43	0x10B	subject_professor_sex 1=male
+0x3A    0x102   subject_exam_days
+0x3C    0x104   subject_exam_min_time
+0x3E    0x106   subject_exam_max_time
+0x40    0x108   subject_exam_places
+0x43    0x10B   subject_professor_sex 1=male
 */
 let subjects = [];
 
 /* 0x478, sizes 0x1E, 5; offsets: [6][6]
-0	0x478	from
-2	0x47A	to
-4	0x47C	where
+0   0x478   from
+2   0x47A   to
+4   0x47C   where
 */
 let timesheet = [];
 /*
@@ -76,22 +76,22 @@ const hero = {
 };
 /*
 0x6A4, size 0x54, offsets: {str:, num:, color:} [16]
-0		string
-0x51	number
-0x53	color
+0       string
+0x51    number
+0x53    color
 */
 const dialog = [undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined,
     undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined];
 /*
 0x3B2, size 0x23, offsets: [5]
-0		0x3B2	name
-0x21	0x3D3	score
+0       0x3B2   name
+0x21    0x3D3   score
 */
 const top_gamers = [];
 /*
 0x676, size 3, offsets: [12]
-0	0x676	current_subject
-2	0x678	place
+0   0x676   current_subject
+2   0x678   place
 
 0x32C, size 2
 0x344, size 2
@@ -173,9 +173,9 @@ function _init_vars() {
     }
 
     /*top_gamers = [];
-	for (let i = 0; i < 5; ++i) {
-		top_gamers.push({name: '', score: 0});
-	}*/
+    for (let i = 0; i < 5; ++i) {
+        top_gamers.push({name: '', score: 0});
+    }*/
 
     classmates = [];
     for (let i = 0; i < 12; ++i) {
@@ -946,7 +946,7 @@ async function game_end_alive() {
         writeln();
 
         if (is_god_mode) {
-            score = 0;
+            // score = 0;
             hero.money = 0;
             writeln(aDaTiEseIGodNet);
         } else {
@@ -2900,17 +2900,17 @@ async function update_top_gamers(score) {
 
     /*
     const my_place = -1;
-	for (let i = 4; i >= 0; --i) {
-		if (top_gamers[i].score >= score) {
-			my_place = i;
-			break;
-		}
-	}
+    for (let i = 4; i >= 0; --i) {
+        if (top_gamers[i].score >= score) {
+            my_place = i;
+            break;
+        }
+    }
 
-	if (my_place == 4) {
-		return;
-	}
-	*/
+    if (my_place == 4) {
+        return;
+    }
+    */
 
     TextColor(0x0F);
     writeln(aPozdravlqu);
@@ -2931,15 +2931,15 @@ async function update_top_gamers(score) {
     set_user_name(my_name);
 
     /*
-	++my_place;
-	if (my_place <= 3) {
-		for (let i = 3; i >= my_place; --i) {
-			top_gamers[i + 1] = top_gamers[i];
-		}
-	}
+    ++my_place;
+    if (my_place <= 3) {
+        for (let i = 3; i >= my_place; --i) {
+            top_gamers[i + 1] = top_gamers[i];
+        }
+    }
 
-	top_gamers[my_place] = {name: my_name, score: score};
-	*/
+    top_gamers[my_place] = {name: my_name, score: score};
+    */
 
     send_replay({score: score});
 
@@ -2954,18 +2954,18 @@ async function update_top_gamers(score) {
 
 function write_top_gamers() {
     /*
-	var var_82;
-	var var_80;
+    var var_82;
+    var var_80;
 
     const aMmheroes_hi_0 = "mmheroes.hi";
-	Assign(var_80, aMmheroes_hi_0);
-	Rewrite(var_80, 0x23);
+    Assign(var_80, aMmheroes_hi_0);
+    Rewrite(var_80, 0x23);
 
-	for (var_82 = 0; var_82 <= 4; ++var_82) {
-		Write(var_80, top_gamers[var_82]);
-	}
+    for (var_82 = 0; var_82 <= 4; ++var_82) {
+        Write(var_80, top_gamers[var_82]);
+    }
 
-	Close(var_80);
+    Close(var_80);
 */
 } // end function 16F39
 
