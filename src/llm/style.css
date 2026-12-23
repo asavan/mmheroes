@@ -1,0 +1,173 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #000000;
+    color: #aaaaaa;
+    font-family: "Courier New", Consolas, monospace;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Десктопная сетка (аналог 80x25) */
+.game-layout {
+    display: grid;
+    grid-template-columns: 1fr 36ch;
+    grid-template-areas:
+    "header  header"
+    "main    main"
+    "menu    sidebar"
+    "footer  footer";
+    gap: 8px 16px;
+    max-width: 82ch;
+    margin: 0 auto;
+    padding: 12px;
+    line-height: 1.25;
+}
+
+.region {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.region.hidden {
+    display: none;
+}
+
+.region-full    { grid-area: 1 / 1 / -1 / -1; }
+.region-header  { grid-area: header; }
+.region-main    { grid-area: main; }
+.region-menu    { grid-area: menu; }
+.region-footer  { grid-area: footer; }
+
+.region-sidebar {
+    grid-area: sidebar;
+    width: 100%;
+    padding-left: 0;
+}
+
+.term-line {
+    min-height: 1.25em;
+}
+
+/* Скрываем начальные пустые строки перед динамическими колонками и меню */
+.region-header > .term-line:empty,
+.region-menu > .term-line:empty,
+.skill-row-col-0 > .term-line:empty,
+.skill-row-col-1 > .term-line:empty {
+    display: none;
+}
+
+/* Две колонки внутри region-header: статы слева, навыки справа (36ch) */
+.header-columns {
+    display: grid;
+    grid-template-columns: 1fr 36ch;
+    gap: 8px 16px;
+}
+
+/* Строка навыка в одну линию: Название | Балл (справа) | Оценка (справа) */
+.skill-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    width: 100%;
+}
+
+.skill-row-col-1 .term-line {
+    display: grid;
+    grid-template-columns: 2ch 7ch;
+    column-gap: 2ch;
+}
+
+.skill-row-col-1 .term-line span:first-child {
+    text-align: right;
+}
+
+.skill-row-col-1 .term-line span:last-child {
+    text-align: right;
+}
+
+/* Табличная сетка в мини-расписании (.region-sidebar), прижатая к правому краю */
+.region-sidebar .term-line {
+    display: grid;
+    grid-template-columns: 7ch 6ch 6ch 5ch;
+    column-gap: 1ch;
+    justify-content: end;
+    align-items: baseline;
+    padding: 2px 0;
+}
+
+.region-sidebar .term-line span:last-child {
+    text-align: right;
+}
+
+/* Интерактивные пункты меню (мышь + клавиатура) */
+.menu-item {
+    display: block;
+    cursor: pointer;
+    padding: 2px 4px;
+}
+
+.menu-item.active {
+    color: #000000;
+    background-color: #aaaaaa;
+}
+
+/* 16-цветная палитра текста (CGA / DOS) */
+.fg0  { color: #000000; }
+.fg1  { color: #0000aa; }
+.fg2  { color: #00aa00; }
+.fg3  { color: #00aaaa; }
+.fg4  { color: #aa0000; }
+.fg5  { color: #aa00aa; }
+.fg6  { color: #aa5500; }
+.fg7  { color: #aaaaaa; }
+.fg8  { color: #555555; }
+.fg9  { color: #5555ff; }
+.fg10 { color: #55ff55; }
+.fg11 { color: #55ffff; }
+.fg12 { color: #ff5555; }
+.fg13 { color: #ff55ff; }
+.fg14 { color: #ffff55; }
+.fg15 { color: #ffffff; }
+
+/* Палитра фона (DOS) */
+.bg0 { background-color: #000000; }
+.bg1 { background-color: #0000aa; }
+.bg2 { background-color: #00aa00; }
+.bg3 { background-color: #00aaaa; }
+.bg4 { background-color: #aa0000; }
+.bg5 { background-color: #aa00aa; }
+.bg6 { background-color: #aa5500; }
+.bg7 { background-color: #aaaaaa; }
+
+/* Мобильная адаптация средствами только CSS */
+@media (max-width: 768px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+      "header"
+      "main"
+      "menu"
+      "footer"
+      "sidebar";
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .header-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .region-sidebar .term-line {
+        justify-content: start;
+    }
+
+    .menu-item {
+        padding: 10px 8px;
+        margin-bottom: 4px;
+        border: 1px solid #333333;
+    }
+}

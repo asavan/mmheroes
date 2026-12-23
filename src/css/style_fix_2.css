@@ -1,0 +1,204 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: #aaaaaa;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+#content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.game-header {
+    background-color: #0000aa;
+    border: 1px solid #55ffff;
+    padding: 8px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    font-weight: bold;
+    white-space: pre-wrap;
+}
+
+.game-body {
+    flex-grow: 1;
+    background-color: #000055;
+    padding: 10px;
+    border-radius: 6px;
+    overflow-y: auto;
+    margin-bottom: 8px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.game-line {
+    min-height: 1.2em;
+    margin-bottom: 2px;
+}
+
+.game-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: #0d0d0d;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.dialog-option {
+    background-color: #111133;
+    border: 1px solid #00aaaa;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #ffffff;
+    white-space: pre-wrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.dialog-option:active {
+    transform: scale(0.98);
+}
+
+.dialog-selected {
+    background-color: #ffff55;
+    color: #000000;
+    border-color: #ffffff;
+    font-weight: bold;
+}
+
+.fg0 { color: #000000; } .fg1 { color: #0000aa; }
+.fg2 { color: #00aa00; } .fg3 { color: #00aaaa; }
+.fg4 { color: #aa0000; } .fg5 { color: #aa00aa; }
+.fg6 { color: #aa5500; } .fg7 { color: #aaaaaa; }
+.fg8 { color: #555555; } .fg9 { color: #5555ff; }
+.fg10 { color: #55ff55; } .fg11 { color: #55ffff; }
+.fg12 { color: #ff5555; } .fg13 { color: #ff55ff; }
+.fg14 { color: #ffff55; } .fg15 { color: #ffffff; }
+
+.bg0 { background-color: transparent; }
+.bg1 { background-color: #0000aa; }
+.bg7 { background-color: #aaaaaa; }
+
+
+.timesheet-wrapper {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #000033;
+    border: 1px solid #00aaaa;
+    border-radius: 6px;
+    padding: 6px;
+    box-sizing: border-box;
+    font-family: monospace;
+}
+
+.timesheet-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 11px;
+}
+
+.timesheet-matrix th,
+.timesheet-matrix td {
+    padding: 4px 2px;
+    border: 1px solid #004488;
+    text-align: center;
+    vertical-align: middle;
+    overflow: hidden;
+}
+
+/* Распределение ширин колонок */
+.col-subj {
+    width: 38%;
+    text-align: left !important;
+    padding-left: 4px !important;
+}
+
+.col-day {
+    width: 7.5%;
+    font-size: 10px;
+}
+
+.col-status {
+    width: 24%;
+}
+
+/* Оформление названия предмета и препода */
+.subj-title {
+    font-weight: bold;
+    font-size: 11px;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.prof-name {
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Подсветка сегодняшнего дня */
+.today-hdr {
+    background-color: #ffff55;
+    color: #000000;
+    font-weight: bold;
+}
+
+.today-cell {
+    background-color: #222266;
+    border: 1px solid #ffff55 !important;
+    font-weight: bold;
+    color: #ffff55;
+}
+
+/* Компактные бейджи статуса */
+.st-badge {
+    display: inline-block;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.st-passed {
+    background-color: #00aa00;
+    color: #ffffff;
+}
+
+.st-ready {
+    background-color: #ffff55;
+    color: #000000;
+}
+
+.st-pending {
+    background-color: #555555;
+    color: #ffffff;
+}
+
+/* Подвал с итоговым количеством зачетов */
+.timesheet-footer {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px;
+    background-color: #111144;
+    border-radius: 4px;
+}
+
