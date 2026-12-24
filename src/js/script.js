@@ -3251,7 +3251,7 @@ async function go_to_train() {
                 ClrScr();
             }
         } else if (ax === -2) {
-            hero.money -= -0xA;
+            hero.money -= 10;
             hero.has_ticket = 1;
         }
     }
@@ -3932,7 +3932,7 @@ async function diamond_dialog() {
     writeln();
     write(aDiamond_0);
 
-    if (hero.has_mmheroes_disk && current_place === Kompy && Random(8) === 0) {
+    if (!hero.has_mmheroes_disk && current_place === Kompy && Random(8) === 0) {
         writeln(aXocesPoTestitN);
         dialog_start();
         dialog_case(aDaKonecnoOcenX, -1);
