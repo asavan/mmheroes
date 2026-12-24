@@ -27,12 +27,18 @@ export function createInitialSubjects() {
     });
 
     return [
-        makeSubject("Всемирнов М.А.", "Алгебра и Т.Ч.", 10, 17, 12, 3, 4, 2, 4, [Place.PUNK, Place.PUNK, Place.POMI], Gender.MALE),
-        makeSubject("Дубцов Е.С.", "Мат. Анализ", 8, 14, 10, 2, 4, 2, 3, [Place.PUNK, Place.PUNK, Place.PUNK], Gender.MALE),
-        makeSubject("Подкорытов С.С.", "Геометрия и Топология", 4, 8, 3, 3, 2, 1, 3, [Place.PUNK, Place.POMI, Place.POMI], Gender.MALE),
-        makeSubject("Климов А.А.", "Информатика", 5, 6, 2, 3, 2, 1, 2, [Place.KOMPY, Place.KOMPY, Place.KOMPY], Gender.MALE),
-        makeSubject("Влащенко Н.П.", "English", 7, 10, 3, 1, 2, 2, 2, [Place.PUNK, Place.PUNK, Place.PUNK], Gender.FEMALE),
-        makeSubject("Альбинский Е.Г.", "Физ-ра", 7, 20, 1, 1, 2, 1, 1, [Place.PUNK, Place.PUNK, Place.PUNK], Gender.MALE),
+        makeSubject("Всемирнов М.А.", "Алгебра и Т.Ч.", 10, 17, 12, 3, 4, 2, 4,
+            [Place.PUNK, Place.PUNK, Place.POMI], Gender.MALE),
+        makeSubject("Дубцов Е.С.", "Мат. Анализ", 8, 14, 10, 2, 4, 2, 3,
+            [Place.PUNK, Place.PUNK, Place.PUNK], Gender.MALE),
+        makeSubject("Подкорытов С.С.", "Геометрия и Топология", 4, 8, 3, 3, 2, 1, 3,
+            [Place.PUNK, Place.POMI, Place.POMI], Gender.MALE),
+        makeSubject("Климов А.А.", "Информатика", 5, 6, 2, 3, 2, 1, 2,
+            [Place.KOMPY, Place.KOMPY, Place.KOMPY], Gender.MALE),
+        makeSubject("Влащенко Н.П.", "English", 7, 10, 3, 1, 2, 2, 2,
+            [Place.PUNK, Place.PUNK, Place.PUNK], Gender.FEMALE),
+        makeSubject("Альбинский Е.Г.", "Физ-ра", 7, 20, 1, 1, 2, 1, 1,
+            [Place.PUNK, Place.PUNK, Place.PUNK], Gender.MALE),
     ];
 }
 

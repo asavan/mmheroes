@@ -12,7 +12,8 @@ const escapeHtml = (str) => str.replace(/[&<>"']/g, (ch) => HTML_ESCAPE_MAP[ch])
 
 function createHtmlRegion(elementId, ctx) {
     let currentColor = Color.LIGHT_GRAY;
-    let lines = [[]];
+    let lines = [];
+    let lineEnded = true;
 
     const getEl = () => document.getElementById(elementId);
 
@@ -37,13 +38,13 @@ function createHtmlRegion(elementId, ctx) {
     };
 
     const clear = () => {
-        lines = [[]];
+        lines = [];
+        lineEnded = true;
         currentColor = Color.LIGHT_GRAY;
         const el = getEl();
         if (el) {
             el.innerHTML = "";
         }
-        render();
     };
 
     const setColor = (fg) => {
@@ -63,17 +64,22 @@ function createHtmlRegion(elementId, ctx) {
             return;
         }
 
-        const currentLine = lines[lines.length - 1];
-        currentLine.push({ text: str, color: currentColor });
+        if (lineEnded) {
+            lines.push([]);
+            lineEnded = false;
+        }
+        lines[lines.length - 1].push({ text: str, color: currentColor });
         render();
     };
 
     const writeln = (text = "") => {
         if (text !== "") {
             write(text);
+        } else if (lineEnded) {
+            lines.push([]);
+            render();
         }
-        lines.push([]);
-        render();
+        lineEnded = true;
     };
 
     const writeColored = (color, text) => {
@@ -139,13 +145,7 @@ function createHtmlRegion(elementId, ctx) {
         el.appendChild(menuContainer);
 
         const selectedIndex = await ctx.selectMenuIndex(menuContainer, items.length);
-
-        menuContainer.remove();
-        items.forEach((item, idx) => {
-            const finalColor = idx === selectedIndex ? Color.SELECTED : item.color;
-            writeColoredLn(finalColor, item.label);
-        });
-
+        menuContainer.querySelector(".active")?.classList.remove("active");
         const chosen = items[selectedIndex];
         if (recordToReplay && replay) {
             replay.recordDialog(chosen.value);
@@ -233,39 +233,37 @@ export function createScreen(replay = null) {
         });
     };
 
-    const readKey = () => {
+    const readKeyInner = (resolve) => {
         const appEl = document.getElementById("app");
+        const controller = new AbortController();
+        const { signal } = controller;
+        const ignoredKeys = new Set(["Control", "Alt", "Meta", "Tab", "Shift"]);
+        const ignoredCodes = new Set(["KeyC", "KeyS"]);
 
-        return new Promise((resolve) => {
-            const controller = new AbortController();
-            const { signal } = controller;
-            const ignoredKeys = new Set(["Control", "Alt", "Meta", "Tab", "Shift"]);
-            const ignoredCodes = new Set(["KeyC", "KeyS"]);
+        const finish = (key) => {
+            controller.abort();
+            resolve(key);
+        };
 
-            const finish = (key) => {
-                controller.abort();
-                resolve(key);
-            };
+        document.addEventListener(
+            "keydown",
+            (e) => {
+                if (!ignoredKeys.has(e.key) && !ignoredCodes.has(e.code)) {
+                    finish(e.key);
+                }
+            },
+            { signal }
+        );
 
-            document.addEventListener(
-                "keydown",
-                (e) => {
-                    if (!ignoredKeys.has(e.key) && !ignoredCodes.has(e.code)) {
-                        finish(e.key);
-                    }
-                },
-                { signal }
-            );
-
-            if (appEl) {
-                setTimeout(() => {
-                    if (!signal.aborted) {
-                        appEl.addEventListener("click", () => finish("Click"), { signal });
-                    }
-                }, 0);
-            }
-        });
+        if (appEl) {
+            appEl.addEventListener("click", () => finish("Click"), { signal });
+        }
     };
+
+    const readKey = () =>
+        new Promise((resolve) => {
+            requestAnimationFrame(() => readKeyInner(resolve));
+        });
 
     const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

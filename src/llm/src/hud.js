@@ -251,13 +251,16 @@ export function createHud(ctx) {
         if (hero.examsLeft === 0) {
             targetRegion.writeColoredLn(Color.WHITE, "Все уже сдано!");
         } else if (hero.examsLeft === 1) {
-            writeHighlightedNumber(targetRegion, Color.LIGHT_GRAY, "Остался ", Color.LIGHT_MAGENTA, 1, " зачет!");
+            writeHighlightedNumber(targetRegion, Color.LIGHT_GRAY,
+                "Остался ", Color.LIGHT_MAGENTA, 1, " зачет!");
             targetRegion.writeln();
         } else if (hero.examsLeft < 5) {
-            writeHighlightedNumber(targetRegion, Color.LIGHT_GRAY, "Осталось ", Color.YELLOW, hero.examsLeft, " зачета.");
+            writeHighlightedNumber(targetRegion, Color.LIGHT_GRAY,
+                "Осталось ", Color.YELLOW, hero.examsLeft, " зачета.");
             targetRegion.writeln();
         } else {
-            writeHighlightedNumber(targetRegion, Color.LIGHT_GRAY, "Осталось ", Color.YELLOW, hero.examsLeft, " зачетов.");
+            writeHighlightedNumber(targetRegion, Color.LIGHT_GRAY,
+                "Осталось ", Color.YELLOW, hero.examsLeft, " зачетов.");
             targetRegion.writeln();
         }
     };

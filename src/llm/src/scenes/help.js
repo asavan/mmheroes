@@ -1,18 +1,23 @@
 import { Color } from "../constants.js";
 
 function writeFormattedLine(region, encodedText) {
-    const parts = encodedText.split(/([\x00-\x0F])/);
+    let buffer = "";
 
-    for (const part of parts) {
-        if (!part) {
-            continue;
-        }
-        const code = part.charCodeAt(0);
-        if (part.length === 1 && code >= 0 && code <= 0x0F) {
+    for (const ch of encodedText) {
+        const code = ch.charCodeAt(0);
+        if (code <= 0x0F) {
+            if (buffer) {
+                region.write(buffer);
+                buffer = "";
+            }
             region.setColor(code);
         } else {
-            region.write(part);
+            buffer += ch;
         }
+    }
+
+    if (buffer) {
+        region.write(buffer);
     }
     region.writeln();
 }

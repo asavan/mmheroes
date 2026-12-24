@@ -61,14 +61,6 @@ body {
     min-height: 1.25em;
 }
 
-/* Скрываем начальные пустые строки перед динамическими колонками и меню */
-.region-header > .term-line:empty,
-.region-menu > .term-line:empty,
-.skill-row-col-0 > .term-line:empty,
-.skill-row-col-1 > .term-line:empty {
-    display: none;
-}
-
 /* Две колонки внутри region-header: статы слева, навыки справа (36ch) */
 .header-columns {
     display: grid;

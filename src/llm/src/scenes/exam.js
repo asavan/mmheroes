@@ -225,7 +225,8 @@ async function handleExamEnds(ctx) {
         screen.main.setColor(Color.LIGHT_RED);
         screen.main.writeln("Всеминов М.А. уходит.");
 
-        if (state.currentPlace !== Place.PUNK || hero.subjects[SubjectId.ALGEBRA].tasksDone >= state.subjects[SubjectId.ALGEBRA].tasks) {
+        if (state.currentPlace !== Place.PUNK
+            || hero.subjects[SubjectId.ALGEBRA].tasksDone >= state.subjects[SubjectId.ALGEBRA].tasks) {
             state.currentSubject = SubjectId.NONE;
             await helpers.waitForKey();
         } else {

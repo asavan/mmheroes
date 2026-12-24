@@ -22,9 +22,11 @@ async function talkKolya({ screen, state, rng, helpers }) {
     screen.main.writeln("Коля смотрит на тебя немного окосевшими глазами.");
 
     if (hero.charizma > rng.random(10) && algebraSpec.tasks - 2 >= algebraHero.tasksDone) {
-        screen.main.writeColoredLn(Color.WHITE, "\"У тебя остались нерешенные задачи по Всемирнову? Давай сюда!\"");
+        screen.main.writeColoredLn(Color.WHITE,
+            "\"У тебя остались нерешенные задачи по Всемирнову? Давай сюда!\"");
         algebraHero.tasksDone += 2;
-        writeHighlightedNum(screen.main, Color.LIGHT_GRAY, "Коля решил тебе еще ", Color.WHITE, 2, " задачи по алгебре!");
+        writeHighlightedNum(screen.main, Color.LIGHT_GRAY,
+            "Коля решил тебе еще ", Color.WHITE, 2, " задачи по алгебре!");
         screen.main.writeln();
         await helpers.waitForKey();
         screen.clearAll();
@@ -32,10 +34,12 @@ async function talkKolya({ screen, state, rng, helpers }) {
         return;
     }
 
-    screen.main.writeColoredLn(Color.WHITE, "\"Знаешь, пиво, конечно, хорошо, но настойка овса - лучше!\"");
+    screen.main.writeColoredLn(Color.WHITE,
+        "\"Знаешь, пиво, конечно, хорошо, но настойка овса - лучше!\"");
 
     if (hero.money <= 15) {
-        screen.footer.writeColoredLn(Color.LIGHT_MAGENTA, "Коля достает тормозную жидкость, и вы распиваете еще по стакану.");
+        screen.footer.writeColoredLn(Color.LIGHT_MAGENTA,
+            "Коля достает тормозную жидкость, и вы распиваете еще по стакану.");
         hero.brain--;
         helpers.checkBrainDead("Спился.");
     } else {
@@ -51,19 +55,23 @@ async function talkKolya({ screen, state, rng, helpers }) {
         if (choice === "yes") {
             hero.money -= 15;
             if (hero.charizma > rng.random(10) && algebraHero.tasksDone + 1 < algebraSpec.tasks) {
-                screen.footer.writeColoredLn(Color.WHITE, "\"У тебя остались нерешенные задачи по Всемирнову? Давай сюда!\"");
+                screen.footer.writeColoredLn(Color.WHITE,
+                    "\"У тебя остались нерешенные задачи по Всемирнову? Давай сюда!\"");
                 algebraHero.tasksDone += 2;
-                writeHighlightedNum(screen.footer, Color.LIGHT_GRAY, "Коля решил тебе еще ", Color.WHITE, 2, " задачи по алгебре!");
+                writeHighlightedNum(screen.footer, Color.LIGHT_GRAY,
+                    "Коля решил тебе еще ", Color.WHITE, 2, " задачи по алгебре!");
                 screen.footer.writeln();
                 await helpers.waitForKey();
                 screen.clearAll();
                 await helpers.hourPass();
                 return;
             }
-            screen.footer.writeColoredLn(Color.LIGHT_GRAY, "Твой альтруизм навсегда останется в памяти потомков.");
+            screen.footer.writeColoredLn(Color.LIGHT_GRAY,
+                "Твой альтруизм навсегда останется в памяти потомков.");
         } else {
             screen.footer.writeColoredLn(Color.WHITE, "\"Зря, ой, зря ...\"");
-            screen.footer.writeColoredLn(Color.LIGHT_MAGENTA, "Коля достает тормозную жидкость, и вы распиваете еще по стакану.");
+            screen.footer.writeColoredLn(Color.LIGHT_MAGENTA,
+                "Коля достает тормозную жидкость, и вы распиваете еще по стакану.");
             hero.brain--;
             await helpers.waitForKey();
             screen.clearAll();
@@ -349,7 +357,8 @@ async function talkPasha({ screen, state, rng, helpers }) {
 
     if (!hero.gotStipend) {
         hero.gotStipend = true;
-        writeHighlightedNum(screen.main, Color.LIGHT_GRAY, "Паша вручает тебе твою стипуху за май: ", Color.WHITE, 50, " руб.");
+        writeHighlightedNum(screen.main, Color.LIGHT_GRAY,
+            "Паша вручает тебе твою стипуху за май: ", Color.WHITE, 50, " руб.");
         screen.main.writeln();
         hero.money += 50;
     } else {
