@@ -2,7 +2,7 @@ body {
     margin: 0;
     padding: 0;
     background-color: #000;
-    color: #aaaaaa;
+    color: #aaa;
     font-family: 'Courier New', Courier, monospace;
     font-size: 16px;
     line-height: 1.35;
@@ -21,8 +21,8 @@ body {
 
 /* Верхняя карточка статуса */
 .game-header {
-    background-color: #0000aa;
-    border: 1px solid #55ffff;
+    background-color: #00a;
+    border: 1px solid #5ff;
     border-radius: 6px;
     padding: 8px;
     margin-bottom: 8px;
@@ -33,12 +33,14 @@ body {
 /* Центральное окно истории */
 .game-body {
     flex-grow: 1;
-    background-color: #000088;
+    background-color: #008;
     border-radius: 6px;
     padding: 12px;
     margin-bottom: 8px;
     white-space: pre-wrap;
-    word-break: break-word; /* Естественный перенос слов */
+
+    /* Естественный перенос слов */
+    overflow-wrap: break-word;
 }
 
 .game-line {
@@ -54,33 +56,33 @@ body {
 
 /* Превращение пунктов выбора в тач-кнопки */
 .dialog-option {
-    background-color: #111133;
-    border: 1px solid #00aaaa;
+    background-color: #113;
+    border: 1px solid #0aa;
     padding: 10px 14px;
     border-radius: 6px;
     font-size: 15px;
-    color: #ffffff;
+    color: #fff;
     white-space: pre-wrap;
     cursor: pointer;
 }
 
 .dialog-selected {
-    background-color: #ffff55;
-    color: #000000;
-    border-color: #ffffff;
+    background-color: #ff5;
+    color: #000;
+    border-color: #fff;
     font-weight: bold;
 }
 
 /* Цветовые палитры DOS */
-.fg0 { color: #000000; } .fg1 { color: #0000aa; }
-.fg2 { color: #00aa00; } .fg3 { color: #00aaaa; }
-.fg4 { color: #aa0000; } .fg5 { color: #aa00aa; }
-.fg6 { color: #aa5500; } .fg7 { color: #aaaaaa; }
-.fg8 { color: #555555; } .fg9 { color: #5555ff; }
-.fg10 { color: #55ff55; } .fg11 { color: #55ffff; }
-.fg12 { color: #ff5555; } .fg13 { color: #ff55ff; }
-.fg14 { color: #ffff55; } .fg15 { color: #ffffff; }
+.fg0 { color: #000; } .fg1 { color: #00a; }
+.fg2 { color: #0a0; } .fg3 { color: #0aa; }
+.fg4 { color: #a00; } .fg5 { color: #a0a; }
+.fg6 { color: #a50; } .fg7 { color: #aaa; }
+.fg8 { color: #555; } .fg9 { color: #55f; }
+.fg10 { color: #5f5; } .fg11 { color: #5ff; }
+.fg12 { color: #f55; } .fg13 { color: #f5f; }
+.fg14 { color: #ff5; } .fg15 { color: #fff; }
 
 .bg0 { background-color: transparent; }
-.bg1 { background-color: #0000aa; }
-.bg7 { background-color: #aaaaaa; }
+.bg1 { background-color: #00a; }
+.bg7 { background-color: #aaa; }
