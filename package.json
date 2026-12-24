@@ -1,6 +1,6 @@
 {
   "name": "mmheroes",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "description": "Герои мата и меха",
   "main": "index.js",

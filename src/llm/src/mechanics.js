@@ -30,6 +30,7 @@ export function createMechanics(ctx) {
         targetRegion.writeln();
         targetRegion.writeColoredLn(Color.YELLOW, "Нажми любую клавишу ...");
         await screen.readKey();
+        screen.footer.clear();
     };
 
     const bugReport = async (bugStr) => {
