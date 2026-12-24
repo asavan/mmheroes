@@ -175,7 +175,8 @@ export async function startGame() {
     };
 
     const urlParams = new URLSearchParams(window.location.search);
-    const hasGodFlag = urlParams.has(GOD_MODE_FLAG) || urlParams.toString().length > 0;
+    const hasAnyParam = urlParams.toString().length > 0;
+    const hasGodFlag = urlParams.has(GOD_MODE_FLAG);
 
     let firstRun = true;
     do {
@@ -194,7 +195,7 @@ export async function startGame() {
             firstRun = false;
         }
 
-        await ctx.helpers.initGame(hasGodFlag);
+        await ctx.helpers.initGame(hasAnyParam);
         await showDzinAndTimesheet(ctx);
 
         do {
